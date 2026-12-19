@@ -38,7 +38,7 @@ In production, money moves through a payment provider's hosted checkout (FPX, ca
 
 Only the hackathon's starter data is used: the PetFinder.my Adoption Prediction listings. The live site was never queried. No dataset row is published: the site receives model parameters, aggregate metrics and made-up test profiles.
 
-The model is a LightGBM multiclass classifier on 22 fields a rescuer can type into a form (species, age, health and vaccination status, photo and video counts, description length, fee, state, how many pets the rescuer has listed). Image embeddings and sentiment files were left out on purpose so that inference is free. The notebook measures what that costs.
+The model is a LightGBM multiclass classifier on 22 fields a rescuer can type into a form (species, age, health and vaccination status, photo and video counts, description length, fee, state, how many pets the rescuer has listed). Image embeddings and sentiment files were left out on purpose so that inference is free. The notebook tests one such addition, the description text, and it did not improve the held-out score.
 
 The trees are exported to a 227 KB JSON file and walked by a few dozen lines of JavaScript. The export carries test vectors, and the repository's test fails if the browser result differs from the notebook's by more than one part in a million.
 

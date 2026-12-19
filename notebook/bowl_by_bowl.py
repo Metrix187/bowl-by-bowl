@@ -152,9 +152,9 @@ print(f"rescuers: {len(set(groups))} | listings per rescuer: median {pd.Series(g
 #
 # The deployed model may only use fields that exist at the moment a rescuer
 # creates a campaign, and that a browser can compute without a server. That rules
-# out image embeddings and the Google sentiment files, on purpose: the trade is a
-# few points of accuracy for a model that costs nothing to run. Section 8
-# measures what that trade costs.
+# out image embeddings and the Google sentiment files, on purpose, so the model
+# costs nothing to run. Section 8 tests one such addition, the description text,
+# and it did not improve the held-out score.
 #
 # Every feature below has a matching line in the website's `model.js`.
 
@@ -471,8 +471,8 @@ print(f"\nmodel-set goals cut the care-day goal error by {100 * mae_gain:.1f}% a
 #
 # **Adding the description text.** A TF-IDF bag of words reduced to 50 SVD
 # components, fitted inside each training fold, is added to the features. This
-# cannot ship to the browser as cheaply, so it is not deployed. The difference
-# is the price of keeping inference free.
+# cannot ship to the browser as cheaply, so it is not deployed. On the
+# rescuer-grouped folds it did not improve the held-out score.
 
 # %%
 median_rounds = int(np.median(rounds_used))
