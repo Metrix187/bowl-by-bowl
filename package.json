@@ -1,0 +1,15 @@
+{
+  "name": "bowl-by-bowl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Forecast-set, finite fundraising goals for rescue pets. Static site, model runs in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory docs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

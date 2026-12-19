@@ -1,0 +1,7 @@
+node_modules/
+build/
+*.pyc
+.ipynb_checkpoints/
+# Never commit competition data or Kaggle credentials.
+kaggle.json
+data-private/

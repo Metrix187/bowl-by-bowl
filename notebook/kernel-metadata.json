@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USERNAME/bowl-by-bowl-wait-forecast",
+  "title": "Bowl by Bowl wait forecast",
+  "code_file": "bowl_by_bowl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["petfinder-ai-fur-good"],
+  "kernel_sources": []
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowl by Bowl</title>
+<meta name="description" content="Sponsor a rescue pet one bowl at a time. A forecast of each pet's wait sets a finite, honest goal. Demo for the PetFinder.my AI Fur Good hackathon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#/" aria-label="Bowl by Bowl, home">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 16h32l-3.2 13.5a5 5 0 0 1-4.9 3.8H12.1a5 5 0 0 1-4.9-3.8Z" style="fill:var(--accent)"/><path d="M7 16c2-5.5 7-8 13-8s11 2.5 13 8Z" style="fill:var(--brand)"/><rect x="2" y="14.5" width="36" height="4" rx="2" style="fill:var(--ink)"/></svg>
+    <span>Bowl by Bowl</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">Pets</a>
+    <a href="#/start" data-nav="start">Start a campaign</a>
+    <a href="#/sponsor" data-nav="sponsor">Sponsor match</a>
+    <a href="#/how" data-nav="how">How it works</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="loading">Loading the forecast model…</p></main>
+<footer class="foot">
+  <p><strong>This is a demo.</strong> Every pet and rescuer here is made up, and no money moves. Pledges are kept in this browser only.</p>
+  <p><button type="button" class="linkish" id="reset-demo">Clear my demo pledges</button> · <a href="host-demo.html">See the widget on a test listing page</a> · <a href="#/how">Model and costs</a></p>
+</footer>
+<dialog id="checkout" aria-labelledby="checkout-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
