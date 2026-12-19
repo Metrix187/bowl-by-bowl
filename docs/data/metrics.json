@@ -1,7 +1,7 @@
 {
- "synthetic": true,
- "n_listings": 6000,
- "n_rescuers": 887,
+ "synthetic": false,
+ "n_listings": 14993,
+ "n_rescuers": 5595,
  "validation": "5-fold GroupKFold on RescuerID; rounds chosen on an inner rescuer split",
  "class_labels": [
   "same day",
@@ -11,337 +11,337 @@
   "no adoption by 100 days"
  ],
  "class_share": [
-  0.03,
-  0.21,
-  0.27,
-  0.22,
-  0.27
+  0.027346094844260656,
+  0.20609617821650103,
+  0.2692589875275128,
+  0.21736810511572066,
+  0.2799306342960048
  ],
  "headline": [
   {
    "model": "Baseline A: same forecast for every pet",
-   "log_loss": 1.473957426736434,
-   "qwk": 0.0005451076587625892,
-   "accuracy": 0.26316666666666666,
-   "auc_long_wait": 0.48883815322171487,
-   "brier_long_wait": 0.19713468750000002,
-   "care_days_mae": 35.161606041666666,
-   "care_days_bias": 1.9895196601282807e-15,
-   "log_loss_fold_sd": 0.004257024838068938
+   "log_loss": 1.4664467332623867,
+   "qwk": 0.0,
+   "accuracy": 0.2799306342960048,
+   "auc_long_wait": 0.47318058436030674,
+   "brier_long_wait": 0.20177936816134853,
+   "care_days_mae": 35.35511884325784,
+   "care_days_bias": 8.891277278767211e-06,
+   "log_loss_fold_sd": 0.011226107407224703
   },
   {
    "model": "Baseline B: logistic regression, 4 features",
-   "log_loss": 1.41277584241385,
-   "qwk": 0.2938678118651964,
-   "accuracy": 0.341,
-   "auc_long_wait": 0.6880155307514515,
-   "brier_long_wait": 0.17895554778822365,
-   "care_days_mae": 31.74845572105026,
-   "care_days_bias": 0.0004780370013226995,
-   "log_loss_fold_sd": 0.005380996299863243
+   "log_loss": 1.4342015824022543,
+   "qwk": 0.17660635011147152,
+   "accuracy": 0.34636163542986725,
+   "auc_long_wait": 0.6498454276211161,
+   "brier_long_wait": 0.19282264964878304,
+   "care_days_mae": 34.20272011135951,
+   "care_days_bias": -0.0005006254248863576,
+   "log_loss_fold_sd": 0.011741969019515354
   },
   {
    "model": "Bowl by Bowl model: LightGBM, 22 form fields",
-   "log_loss": 1.4066862164222484,
-   "qwk": 0.31457829673828785,
-   "accuracy": 0.34,
-   "auc_long_wait": 0.7034494616381982,
-   "brier_long_wait": 0.17523700540864226,
-   "care_days_mae": 31.633149594634023,
-   "care_days_bias": -0.004134831026217076,
-   "log_loss_fold_sd": 0.013196022906672192
+   "log_loss": 1.3581461350261044,
+   "qwk": 0.30488683606510936,
+   "accuracy": 0.3952511171880211,
+   "auc_long_wait": 0.7584475974520165,
+   "brier_long_wait": 0.16792926749282888,
+   "care_days_mae": 31.498254796213928,
+   "care_days_bias": -0.24879685737284965,
+   "log_loss_fold_sd": 0.0110433062911076
   }
  ],
  "calibration": {
-  "temperature": 0.9842414197643043,
-  "ece_long_wait_raw": 0.026444338859577483,
-  "ece_long_wait_scaled": 0.025982819656432017,
-  "log_loss_scaled": 1.4066568354210698,
+  "temperature": 0.9759328939053215,
+  "ece_long_wait_raw": 0.022192589767866564,
+  "ece_long_wait_scaled": 0.019789143831410342,
+  "log_loss_scaled": 1.3580538661301766,
   "reliability_scaled": [
    {
     "bin": 0,
-    "n": 600,
-    "predicted": 0.11641544591541875,
-    "observed": 0.07
+    "n": 1500,
+    "predicted": 0.062371436207099944,
+    "observed": 0.06533333333333333
    },
    {
     "bin": 1,
-    "n": 600,
-    "predicted": 0.14918398511772463,
-    "observed": 0.12333333333333334
+    "n": 1499,
+    "predicted": 0.1021978292618762,
+    "observed": 0.07738492328218813
    },
    {
     "bin": 2,
-    "n": 600,
-    "predicted": 0.1777627435980453,
-    "observed": 0.16666666666666666
+    "n": 1499,
+    "predicted": 0.13792708680616897,
+    "observed": 0.11674449633088725
    },
    {
     "bin": 3,
-    "n": 600,
-    "predicted": 0.2037693893719084,
-    "observed": 0.20166666666666666
+    "n": 1499,
+    "predicted": 0.1807535992744846,
+    "observed": 0.14809873248832556
    },
    {
     "bin": 4,
-    "n": 600,
-    "predicted": 0.23103365541711365,
-    "observed": 0.24166666666666667
+    "n": 1500,
+    "predicted": 0.22877500821365795,
+    "observed": 0.21866666666666668
    },
    {
     "bin": 5,
-    "n": 600,
-    "predicted": 0.26125527163048934,
-    "observed": 0.24166666666666667
+    "n": 1499,
+    "predicted": 0.28148537124991957,
+    "observed": 0.26617745163442297
    },
    {
     "bin": 6,
-    "n": 600,
-    "predicted": 0.2956753318990646,
-    "observed": 0.3333333333333333
+    "n": 1499,
+    "predicted": 0.3376940414969536,
+    "observed": 0.3442294863242161
    },
    {
     "bin": 7,
-    "n": 600,
-    "predicted": 0.3372045308667912,
-    "observed": 0.335
+    "n": 1499,
+    "predicted": 0.39936676643297464,
+    "observed": 0.4216144096064043
    },
    {
     "bin": 8,
-    "n": 600,
-    "predicted": 0.3951411541705107,
-    "observed": 0.36333333333333334
+    "n": 1499,
+    "predicted": 0.478581440930012,
+    "observed": 0.5036691127418279
    },
    {
     "bin": 9,
-    "n": 600,
-    "predicted": 0.5508620034570565,
-    "observed": 0.6233333333333333
+    "n": 1500,
+    "predicted": 0.6003349730043552,
+    "observed": 0.6373333333333333
    }
   ]
  },
  "backtest": [
   {
    "policy": "flat goal",
-   "goal_mae_days": 35.161606041666666,
-   "over_asked_days_per_pet": 17.580803020833333,
-   "unfunded_days_per_pet": 17.580803020833333,
-   "top20_share_of_care_days": 0.19257454335427046,
-   "top20_long_wait_rate": 0.26416666666666666,
-   "base_long_wait_rate": 0.27
+   "goal_mae_days": 35.35511884325784,
+   "over_asked_days_per_pet": 17.67756386726756,
+   "unfunded_days_per_pet": 17.67755497599028,
+   "top20_share_of_care_days": 0.19283603789846132,
+   "top20_long_wait_rate": 0.2551701134089393,
+   "base_long_wait_rate": 0.2799306342960048
   },
   {
    "policy": "simple forecast",
-   "goal_mae_days": 31.74845572105026,
-   "over_asked_days_per_pet": 15.874466879025787,
-   "unfunded_days_per_pet": 15.873988842024465,
-   "top20_share_of_care_days": 0.2886109306187279,
-   "top20_long_wait_rate": 0.4841666666666667,
-   "base_long_wait_rate": 0.27
+   "goal_mae_days": 34.20272011135951,
+   "over_asked_days_per_pet": 17.101109742967314,
+   "unfunded_days_per_pet": 17.101610368392198,
+   "top20_share_of_care_days": 0.24269100089024184,
+   "top20_long_wait_rate": 0.4086057371581054,
+   "base_long_wait_rate": 0.2799306342960048
   },
   {
    "policy": "Bowl by Bowl model",
-   "goal_mae_days": 31.601178759357417,
-   "over_asked_days_per_pet": 15.830152109655476,
-   "unfunded_days_per_pet": 15.771026649701938,
-   "top20_share_of_care_days": 0.2945780088080283,
-   "top20_long_wait_rate": 0.5075,
-   "base_long_wait_rate": 0.27
+   "goal_mae_days": 31.441227836790233,
+   "over_asked_days_per_pet": 15.665136825812608,
+   "unfunded_days_per_pet": 15.776091010977629,
+   "top20_share_of_care_days": 0.29865838992592675,
+   "top20_long_wait_rate": 0.5643762508338893,
+   "base_long_wait_rate": 0.2799306342960048
   }
  ],
- "goal_error_cut_vs_flat": 0.1012589492667123,
+ "goal_error_cut_vs_flat": 0.11070224438558152,
  "ablation": [
   {
    "setup": "deployed model, rescuer-grouped folds",
-   "log_loss": 1.4066862164222484,
-   "qwk": 0.31457829673828785,
-   "auc_long_wait": 0.7034494616381982,
-   "care_days_mae": 31.633149594634023
+   "log_loss": 1.3581461350261044,
+   "qwk": 0.30488683606510936,
+   "auc_long_wait": 0.7584475974520165,
+   "care_days_mae": 31.498254796213928
   },
   {
    "setup": "deployed model, random folds (flattering)",
-   "log_loss": 1.406461906949033,
-   "qwk": 0.31739894721242623,
-   "auc_long_wait": 0.6995401375500311,
-   "care_days_mae": 31.70547698888698
+   "log_loss": 1.3135570672084806,
+   "qwk": 0.34165935735280917,
+   "auc_long_wait": 0.7946846218514028,
+   "care_days_mae": 30.8280136431153
   },
   {
    "setup": "plus description text, rescuer-grouped folds",
-   "log_loss": 1.4189972970606493,
-   "qwk": 0.29754198185640024,
-   "auc_long_wait": 0.6932386267546085,
-   "care_days_mae": 32.180394240364585
+   "log_loss": 1.3650263951083053,
+   "qwk": 0.27991422473981264,
+   "auc_long_wait": 0.7518893945224376,
+   "care_days_mae": 31.964935838975748
   }
  ],
  "segments": [
   {
    "segment": "species",
    "value": "cat",
-   "n": 2781,
-   "long_wait_rate": 0.20640057533261416,
-   "mae_days": 30.2697126931865,
-   "bias_days": 2.1040235552582347,
-   "log_loss": 1.4304628127966132
+   "n": 6861,
+   "long_wait_rate": 0.25987465384054803,
+   "mae_days": 31.659634278130216,
+   "bias_days": 0.9393023599315476,
+   "log_loss": 1.3864069958951029
   },
   {
    "segment": "species",
    "value": "dog",
-   "n": 3219,
-   "long_wait_rate": 0.3249456352904629,
-   "mae_days": 32.75147609704654,
-   "bias_days": -1.707529278487705,
-   "log_loss": 1.3860900683873993
+   "n": 8132,
+   "long_wait_rate": 0.29685194294146583,
+   "mae_days": 31.256957473529827,
+   "bias_days": -0.9970597134369752,
+   "log_loss": 1.3341322203705652
   },
   {
    "segment": "age",
    "value": "0 to 3 months",
-   "n": 1923,
-   "long_wait_rate": 0.1705668226729069,
-   "mae_days": 30.326768807561304,
-   "bias_days": 2.1804695229881013,
-   "log_loss": 1.4574015196427221
+   "n": 7952,
+   "long_wait_rate": 0.1846076458752515,
+   "mae_days": 29.765394117322167,
+   "bias_days": 0.7452374005112148,
+   "log_loss": 1.378398518279926
   },
   {
    "segment": "age",
    "value": "1 to 3 years",
-   "n": 1550,
-   "long_wait_rate": 0.3909677419354839,
-   "mae_days": 33.169595653170866,
-   "bias_days": -1.690047479754421,
-   "log_loss": 1.333881586883613
+   "n": 1824,
+   "long_wait_rate": 0.4281798245614035,
+   "mae_days": 33.667370603222935,
+   "bias_days": -1.4225114967903902,
+   "log_loss": 1.313152169993085
   },
   {
    "segment": "age",
    "value": "4 to 12 months",
-   "n": 2339,
-   "long_wait_rate": 0.2334330910645575,
-   "mae_days": 32.26008489470429,
-   "bias_days": 0.15450658062422185,
-   "log_loss": 1.4610051304065836
+   "n": 4259,
+   "long_wait_rate": 0.3808405729044377,
+   "mae_days": 33.41858659713704,
+   "bias_days": -1.2438048177491285,
+   "log_loss": 1.3399955334550702
   },
   {
    "segment": "age",
    "value": "over 3 years",
-   "n": 188,
-   "long_wait_rate": 0.7446808510638298,
-   "mae_days": 23.50789525572287,
-   "bias_days": -8.404826763008478,
-   "log_loss": 0.8114384604407768
+   "n": 958,
+   "long_wait_rate": 0.34029227557411273,
+   "mae_days": 32.322411940046756,
+   "bias_days": 0.31561772640386027,
+   "log_loss": 1.354954136195444
   },
   {
    "segment": "photos",
    "value": "1 to 3 photos",
-   "n": 2907,
-   "long_wait_rate": 0.3006535947712418,
-   "mae_days": 32.04104381586077,
-   "bias_days": -0.9913034959840322,
-   "log_loss": 1.3831997988305595
+   "n": 8104,
+   "long_wait_rate": 0.30639190523198423,
+   "mae_days": 32.54764748409361,
+   "bias_days": -0.39322147155970183,
+   "log_loss": 1.367167994479159
   },
   {
    "segment": "photos",
    "value": "4 or more photos",
-   "n": 2939,
-   "long_wait_rate": 0.23477373256209594,
-   "mae_days": 31.152063836833182,
-   "bias_days": 1.36409849053178,
-   "log_loss": 1.4324753786523985
+   "n": 6548,
+   "long_wait_rate": 0.2292302993280391,
+   "mae_days": 29.899048105122983,
+   "bias_days": 0.5141124397987943,
+   "log_loss": 1.3559392176744354
   },
   {
    "segment": "photos",
    "value": "no photo",
-   "n": 154,
-   "long_wait_rate": 0.36363636363636365,
-   "mae_days": 31.869107577821353,
-   "bias_days": -5.016970396922675,
-   "log_loss": 1.3567146718609477
+   "n": 341,
+   "long_wait_rate": 0.624633431085044,
+   "mae_days": 34.760195758229045,
+   "bias_days": -5.4055060072194,
+   "log_loss": 1.182059209086309
   },
   {
    "segment": "rescuer size",
    "value": "1 listing",
-   "n": 317,
-   "long_wait_rate": 0.29652996845425866,
-   "mae_days": 31.631583728583585,
-   "bias_days": -0.5722223027778695,
-   "log_loss": 1.3924718173078827
+   "n": 3783,
+   "long_wait_rate": 0.436690457309014,
+   "mae_days": 35.69028787112479,
+   "bias_days": -0.9462145876205645,
+   "log_loss": 1.3228231923494365
   },
   {
    "segment": "rescuer size",
    "value": "2 to 10 listings",
-   "n": 1808,
-   "long_wait_rate": 0.28042035398230086,
-   "mae_days": 31.966079325214945,
-   "bias_days": 0.1336671542061792,
-   "log_loss": 1.4053805521776344
+   "n": 5478,
+   "long_wait_rate": 0.2792990142387733,
+   "mae_days": 32.50478301194277,
+   "bias_days": 0.4199306991066121,
+   "log_loss": 1.3966871883359657
   },
   {
    "segment": "rescuer size",
    "value": "over 10 listings",
-   "n": 3875,
-   "long_wait_rate": 0.2629677419354839,
-   "mae_days": 31.428435895276092,
-   "bias_days": 0.07599406836052662,
-   "log_loss": 1.4084127504781054
+   "n": 5732,
+   "long_wait_rate": 0.17707606420097696,
+   "mae_days": 27.62051092133782,
+   "bias_days": -0.06705978417944168,
+   "log_loss": 1.3443839952071528
   },
   {
    "segment": "health",
    "value": "healthy",
-   "n": 5786,
-   "long_wait_rate": 0.26512270998963017,
-   "mae_days": 31.48076319815544,
-   "bias_days": 0.3674276169642127,
-   "log_loss": 1.4083875475281487
+   "n": 14478,
+   "long_wait_rate": 0.27711009807984527,
+   "mae_days": 31.42127653095738,
+   "bias_days": 0.026175325233842812,
+   "log_loss": 1.3584825849620443
   },
   {
    "segment": "health",
    "value": "injured or unwell",
-   "n": 214,
-   "long_wait_rate": 0.40186915887850466,
-   "mae_days": 34.85690042811735,
-   "bias_days": -8.276558093615453,
-   "log_loss": 1.3598629090119203
+   "n": 515,
+   "long_wait_rate": 0.3592233009708738,
+   "mae_days": 32.00211134329137,
+   "bias_days": -3.966024188183899,
+   "log_loss": 1.3460014559403133
   },
   {
    "segment": "group listing",
    "value": "one animal",
-   "n": 5080,
-   "long_wait_rate": 0.2533464566929134,
-   "mae_days": 31.534254766242668,
-   "bias_days": 0.7217626115295087,
-   "log_loss": 1.4183707429642858
+   "n": 11565,
+   "long_wait_rate": 0.2663207955036749,
+   "mae_days": 31.110559579133717,
+   "bias_days": 0.36376799412451427,
+   "log_loss": 1.36263026710403
   },
   {
    "segment": "group listing",
    "value": "several animals",
-   "n": 920,
-   "long_wait_rate": 0.36195652173913045,
-   "mae_days": 31.970715590904046,
-   "bias_days": -3.5997840291833447,
-   "log_loss": 1.3419756937694003
+   "n": 3428,
+   "long_wait_rate": 0.3258459743290548,
+   "mae_days": 32.55679913194706,
+   "bias_days": -1.71251836354409,
+   "log_loss": 1.3426145203709543
   }
  ],
  "importance": {
-  "age_months": 0.3362,
-  "photo_amt": 0.0877,
-  "desc_chars": 0.0851,
-  "desc_words": 0.0832,
-  "rescuer_listings": 0.0803,
-  "type": 0.0743,
-  "sterilized": 0.0429,
-  "color1": 0.0342,
-  "gender": 0.0326,
-  "quantity": 0.0231,
-  "state_freq": 0.0231,
-  "n_colors": 0.0191,
-  "vaccinated": 0.0131,
-  "dewormed": 0.0127,
-  "fee": 0.01,
-  "health": 0.0094,
-  "is_mixed": 0.0094,
-  "name_missing": 0.008,
-  "fur_length": 0.0077,
-  "maturity_size": 0.0072,
-  "video_amt": 0.0009,
-  "desc_nonascii_share": 0.0
+  "rescuer_listings": 0.229,
+  "age_months": 0.1659,
+  "photo_amt": 0.0906,
+  "desc_chars": 0.069,
+  "sterilized": 0.0609,
+  "type": 0.0597,
+  "desc_words": 0.0527,
+  "is_mixed": 0.0395,
+  "state_freq": 0.0383,
+  "fur_length": 0.0359,
+  "quantity": 0.0282,
+  "maturity_size": 0.021,
+  "color1": 0.0202,
+  "gender": 0.0202,
+  "fee": 0.0168,
+  "vaccinated": 0.0152,
+  "dewormed": 0.0115,
+  "desc_nonascii_share": 0.011,
+  "n_colors": 0.0077,
+  "health": 0.0035,
+  "name_missing": 0.0017,
+  "video_amt": 0.0015
  },
- "rounds": 25
+ "rounds": 46
 }

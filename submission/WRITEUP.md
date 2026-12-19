@@ -38,13 +38,22 @@ In production, money moves through a payment provider's hosted checkout (FPX, ca
 
 Only the hackathon's starter data is used: the PetFinder.my Adoption Prediction listings. The live site was never queried. No dataset row is published: the site receives model parameters, aggregate metrics and made-up test profiles.
 
-The model is a LightGBM multiclass classifier on [[N_FEATURES]] fields a rescuer can type into a form (species, age, health and vaccination status, photo and video counts, description length, fee, state, how many pets the rescuer has listed). Image embeddings and sentiment files were left out on purpose so that inference is free. The notebook measures what that costs.
+The model is a LightGBM multiclass classifier on 22 fields a rescuer can type into a form (species, age, health and vaccination status, photo and video counts, description length, fee, state, how many pets the rescuer has listed). Image embeddings and sentiment files were left out on purpose so that inference is free. The notebook measures what that costs.
 
-The trees are exported to a [[MODEL_KB]] KB JSON file and walked by a few dozen lines of JavaScript. The export carries test vectors, and the repository's test fails if the browser result differs from the notebook's by more than one part in a million.
+The trees are exported to a 227 KB JSON file and walked by a few dozen lines of JavaScript. The export carries test vectors, and the repository's test fails if the browser result differs from the notebook's by more than one part in a million.
 
 ## Validation
 
-[[VALIDATION_PARAGRAPH]]
+On 14,993 listings from 5,595 rescuers, scored on rescuers held out of training
+(5-fold GroupKFold), the forecast reaches log loss 1.358 against 1.466 for a
+same-for-everyone baseline and 1.434 for a 4-feature logistic regression. Quadratic weighted
+kappa is 0.305 and AUC for "still waiting at 100 days" is 0.758. After one-parameter
+temperature scaling (T = 0.98) the long-wait calibration error is 0.020. In the fundraising
+backtest a model-set goal misses the realised care days by 31.4 days on average against
+35.4 for a flat goal (11% less), and the top 20% of pets by forecast account
+for 30% of all care days (a random feed: 20%). With random folds instead
+of rescuer-grouped folds log loss would read 1.314; adding description text would give
+1.365.
 
 How it was done, in the attached notebook:
 
@@ -53,11 +62,11 @@ How it was done, in the attached notebook:
 * **Baselines.** The same forecast for every pet (what a flat goal amounts to), and a four-feature logistic regression.
 * **Calibration.** A reliability table for "still waiting at 100 days" and one-parameter temperature scaling.
 * **A backtest of the product itself.** On held-out pets: how many care days a forecast-set goal over-asks or under-asks compared with a flat goal, and what share of all care days falls in the top fifth of the donor feed.
-* **Error analysis.** By species, age, photo count, rescuer size, health and group listings. [[ERROR_SENTENCE]] The campaign form lets the rescuer move the goal between 0.5 and 1.5 times the forecast for this reason.
+* **Error analysis.** By species, age, photo count, rescuer size, health and group listings. The goal falls shortest for listings with no photo (by about 5.4 days on average, 341 pets) and for pets listed as injured or unwell (about 4.0 days, 515 pets). The campaign form lets the rescuer move the goal between 0.5 and 1.5 times the forecast for this reason.
 
 ## Cost per 1,000 active users against funds raised
 
-* **Hosting:** RM0. The site is about [[SITE_KB]] KB of static files, which fits the free plan of a static host.
+* **Hosting:** RM0. The site is about 316 KB of static files, which fits the free plan of a static host.
 * **Inference:** RM0. It runs on the visitor's device.
 * **Payment fees:** paid out of gifts, not by the shelter up front. At Stripe Malaysia's published rate for domestic cards and FPX (3% + RM1.00), a week of cat bowls (RM17.50) loses RM1.53, or 8.7%. A month (RM75) loses RM3.25, or 4.3%. A single RM2.50 bowl would lose 43%, which is why gifts are grouped by the week and the smallest gift is four bowls.
 
