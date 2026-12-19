@@ -1,7 +1,7 @@
 # Bowl by Bowl: a forecast sets the goal, donors fill it one day of food at a time
 
-**Live demo:** [[LIVE_URL]]
-**Code:** [[REPO_URL]]
+**Live demo:** https://metrix187.github.io/bowl-by-bowl/
+**Code:** https://github.com/Metrix187/bowl-by-bowl
 **Notebook:** attached under Project Files
 **Video:** [[YOUTUBE_URL]]
 
