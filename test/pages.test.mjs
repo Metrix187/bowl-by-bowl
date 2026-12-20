@@ -13,7 +13,7 @@ for (const key of ["window", "document", "FormData", "localStorage", "HTMLElemen
 Object.defineProperty(globalThis, "navigator", { value: window.navigator, configurable: true });
 globalThis.fetch = async (path) => {
   const body = readFileSync(new URL(String(path), root), "utf8");
-  return { ok: true, status: 200, json: async () => JSON.parse(body) };
+  return { ok: true, status: 200, json: async () => JSON.parse(body), text: async () => body };
 };
 window.scrollTo = () => {};
 const dialog = window.document.getElementById("checkout");
@@ -103,4 +103,7 @@ test("sponsor and how-it-works pages render", async () => {
   await go("#/how");
   assert.match(app.textContent, /Safeguards/);
   assert.ok(app.querySelector("svg.chart"));
+  // The size quoted on the page is the model file's size as stored, as in the writeup.
+  const kb = Math.round(readFileSync(new URL("data/model.json", root)).length / 1024);
+  assert.match(app.textContent, new RegExp(`single ${kb} KB file`));
 });

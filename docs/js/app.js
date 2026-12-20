@@ -376,7 +376,7 @@ function viewHow() {
     <section class="panel">
       <h2>The forecast</h2>
       <p style="max-width:65ch">The model is a set of ${DATA.model.trees.length} small decision trees trained on ${meta.n_listings ? Number(meta.n_listings).toLocaleString("en-MY") : "past"} listings (${esc(meta.trained_on || "")}). It reads ${DATA.model.features.length} facts from the listing form and gives the chance of adoption within 7, 30 and 90 days, or of still waiting at ${meta.horizon_days || 100} days. The goal uses the expected days of care inside that ${meta.horizon_days || 100}-day window.</p>
-      <p style="max-width:65ch">It runs in your browser from a single ${Math.round(JSON.stringify(DATA.model).length / 1024)} KB file. There is no server, no account and no paid service behind this site.</p>
+      <p style="max-width:65ch">It runs in your browser from a single ${Math.round((DATA.modelBytes ?? JSON.stringify(DATA.model).length) / 1024)} KB file. There is no server, no account and no paid service behind this site.</p>
       <h3>Checked on rescuers the model never saw</h3>
       ${headline}
       <p class="small muted">${esc(m?.validation || "")}. Lower log loss and care day error are better. Higher kappa and AUC are better.</p>

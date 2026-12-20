@@ -6,18 +6,22 @@ import { allocateMatch } from "./match.js";
 import { store, decodeCampaign, shortId } from "./store.js";
 
 export async function loadData() {
+  const sizes = {};
   const get = async (path, optional = false) => {
     try {
       const res = await fetch(path, { cache: "no-cache" });
       if (!res.ok) throw new Error(`${path}: ${res.status}`);
-      return await res.json();
+      const text = await res.text();
+      sizes[path] = new TextEncoder().encode(text).length;
+      return JSON.parse(text);
     } catch (err) {
       if (optional) return null;
       throw err;
     }
   };
   const [model, demo, metrics] = await Promise.all([get("data/model.json"), get("data/demo_pets.json"), get("data/metrics.json", true)]);
-  return { model, demo, metrics };
+  // modelBytes is the file's size as stored, the same figure the writeup quotes.
+  return { model, demo, metrics, modelBytes: sizes["data/model.json"] };
 }
 
 export function stateIdByName(model, name) {
